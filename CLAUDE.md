@@ -24,7 +24,9 @@ share as GIF; other cities and sources (Smapshot, Wikimedia Commons); app icon (
 - Wien Museum online collection (sammlung.wienmuseum.at), CC0 only. Their API is for their own site:
   the app never calls their site. A photo pack is built once on the PC (few images, slow, polite);
   if downloads are blocked, I download by hand and Claude sorts.
-- Pack 1: only photos whose title has "Blick Richtung". Area: Innere Stadt (Freyung, Am Hof, Judenplatz) unless I name another. 20–30 photos.
+- Pack 1: only photos whose title names a view direction ("Blick Richtung", "Blick gegen", "Blick von X gegen/Richtung Y"; widened 13 Dec,
+  because "Blick von X" also gives the photographer's spot). August Stauda often photographed houses just before demolition,
+  so some spots have newer buildings: line up on the street and the houses that still stand. Candidates: pack/candidates.md. Area: Innere Stadt (Freyung, Am Hof, Judenplatz) unless I name another. 20–30 photos.
 - Credit line on every photo: photographer, date, "Wien Museum, CC0".
 - Photographer spot: on the street near the geocoded address (the title address is often the building in the photo);
   view direction: bearing toward the named street, from the OSM street lines. The ghost fixes the last metres.

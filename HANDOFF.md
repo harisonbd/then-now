@@ -26,7 +26,9 @@ Updated 13 Dec 2026.
 4. node tests, Preview check at phone size, push, Pages on, pre-publish-check, phone test by the user.
 
 ## Next
-Find 20–30 "Blick Richtung" CC0 photos in Innere Stadt with the built-in browser (list of object pages), then write the photo pack script.
+Open each object page in pack/candidates.md in the built-in browser: confirm CC0, note object id, image file and suggested citation.
+Then the pack script downloads only those image files (one at a time, a few seconds apart).
+Note: a script that fetched the museum's search pages was blocked by the safety check (13 Dec); search only by hand in the browser.
 
 ## Checks for the user
 - Open the mockup link on the phone and try option E (switch, drag, Old/Blink/New).
