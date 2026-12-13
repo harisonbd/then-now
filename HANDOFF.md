@@ -25,9 +25,16 @@ Updated 13 Dec 2026.
 3. Mockups for Find and Line up (look), then build the screens; Align; Compare (option E).
 4. node tests, Preview check at phone size, push, Pages on, pre-publish-check, phone test by the user.
 
+## Done 13 Dec
+- pack/photos.json: 22 photos, all CC0 (checked on each object page): object id, image id, title, photographer, date, inventory no.
+  Spiegelgasse 3-9 left out (no link found); "Am Hof allg." kept once (556542, Johann Stauda, um 1875).
+- tools/get-photos.mjs downloaded all 22 to pack/originals/ (about 74 MB, not in git).
+- Credit line is built from the page fields: photographer, title, date, "Wien Museum, Inv.-Nr. …, CC0"
+  (the site's "copy citation" button writes to the clipboard, which Claude cannot read).
+
 ## Next
-Open each object page in pack/candidates.md in the built-in browser: confirm CC0, note object id, image file and suggested citation.
-Then the pack script downloads only those image files (one at a time, a few seconds apart).
+Crop each original to the photo only: the "_full.jpg" files are scans of the whole mount board
+(grey card, colour chart on the left, handwriting, printed caption under the photo). Then resize to about 1600 px for the app.
 Note: a script that fetched the museum's search pages was blocked by the safety check (13 Dec); search only by hand in the browser.
 
 ## Checks for the user
