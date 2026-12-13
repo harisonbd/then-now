@@ -55,3 +55,4 @@ share as GIF; other cities and sources (Smapshot, Wikimedia Commons); app icon (
 - Ideas that come up during v1 go to "Parked" in HANDOFF.md.
 
 ## Traps
+- 13 Dec: after edits the Preview showed old code (the service worker serves its cache). When you change an app file, run tools/make-sw-list.mjs, then reload the page twice.
