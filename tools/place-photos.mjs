@@ -63,9 +63,27 @@ for (const p of photos) {
   heading = pl.heading != null ? pl.heading : bearing(spot, target);
   const size = jpegSize(await readFile(`photos/${p.o}.jpg`));
   const yr = (p.date.match(/\d{4}/) || [''])[0];
-  out.push({ id: p.o, title: p.title, by: p.by, date: p.date, year: +yr, inv: p.inv,
+  out.push({ id: p.o, city: 'Wien', title: p.title, by: p.by, date: p.date, year: +yr,
+    credit: `${p.by}, ${p.date} · Wien Museum, Inv.-Nr. ${p.inv}, CC0`,
     lat: +spot.lat.toFixed(6), lon: +spot.lon.toFixed(6), heading: Math.round(heading), w: size.w, h: size.h });
   console.log(String(p.o).padEnd(8), `${Math.round(distance(spot, at))} m from house, heading ${Math.round(heading)}`, p.title.slice(0, 60));
+}
+
+// Varna: photos from Wikimedia Commons (pack/varna.json), spots set by hand from OSM points (pack/places-varna.json).
+const varna = JSON.parse(await readFile('pack/varna.json', 'utf8'));
+const vplaces = JSON.parse(await readFile('pack/places-varna.json', 'utf8'));
+const pt = a => ({ lat: a[0], lon: a[1] });
+for (const p of varna) {
+  const pl = vplaces[p.o];
+  if (!pl) { console.log('no place for', p.o); continue; }
+  const spot = Array.isArray(pl.spot) ? pt(pl.spot) : destination(pt(pl.spot.at), pl.spot.dir, pl.spot.m);
+  const heading = pl.heading != null ? pl.heading : bearing(spot, pt(pl.look));
+  const size = jpegSize(await readFile(`photos/${p.o}.jpg`));
+  const yr = (p.date.match(/\d{4}/) || [''])[0];
+  out.push({ id: p.o, city: 'Varna', title: p.title, by: p.by, date: p.date, year: +yr,
+    credit: `${p.by}, ${p.date} · via Wikimedia Commons, ${p.lic}`,
+    lat: +spot.lat.toFixed(6), lon: +spot.lon.toFixed(6), heading: Math.round(heading), w: size.w, h: size.h });
+  console.log(String(p.o).padEnd(9), `heading ${Math.round(heading)}`, p.title);
 }
 await writeFile('pack/geocode-cache.json', JSON.stringify(cache, null, 1));
 await writeFile('data/photos.json', JSON.stringify(out, null, 1));

@@ -57,6 +57,7 @@ $log = [ordered]@{}
 
 foreach ($f in Get-ChildItem $src -Filter *.jpg) {
   $id = $f.BaseName
+  if ($manual.ContainsKey($id) -and $null -eq $manual[$id]) { continue }  # null in crops-manual.json = not in the pack
   $img = [System.Drawing.Image]::FromFile($f.FullName)
   $W = $img.Width; $H = $img.Height
   if ($manual.ContainsKey($id)) {

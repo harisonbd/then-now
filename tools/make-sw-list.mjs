@@ -10,6 +10,10 @@ async function walk(p) {
   catch (err) { if (err.code === 'ENOTDIR') files.push(p); else throw err; }
 }
 for (const r of roots) await walk(r);
+// Only photos that are in the pack (a cropped photo that was dropped stays out of the offline copy).
+const ids = new Set(JSON.parse(await readFile('data/photos.json', 'utf8')).map(p => String(p.id)));
+const kept = files.filter(f => !f.startsWith('photos/') || ids.has(f.split('/').pop().replace(/\.jpg$/, '')));
+files.length = 0; files.push(...kept);
 files.sort();
 const h = createHash('sha256');
 for (const f of files) h.update(f).update(await readFile(f));

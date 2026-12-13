@@ -20,11 +20,11 @@ const capture = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch { 
 const parts = p => p.title.replace(/^\d+\.,\s*/, '').split(/\s+-\s*/);
 const addr = p => parts(p)[0];
 const viewText = p => parts(p).slice(1).join(' – ');
-const credit = p => `${p.by}, ${p.date} · Wien Museum, Inv.-Nr. ${p.inv}, CC0`;
+const credit = p => p.credit; // photographer, date, source, licence (made by tools/place-photos.mjs)
 const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 const compassWord = d => DIRS[Math.round(norm360(d) / 45) % 8];
 const fmtDist = m => m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
-const byId = id => S.photos.find(p => p.id === id);
+const byId = id => S.photos.find(p => String(p.id) === String(id)); // ids: numbers (Wien) or text (Varna)
 
 // ---------- screens and the phone's back button
 const SCREENS = ['list', 'guide', 'cam', 'align', 'compare', 'saved', 'about'];
@@ -62,7 +62,10 @@ function onHead(h) { // smooth the jumpy compass a little
 }
 const screenAngle = () => screen.orientation?.angle ?? window.orientation ?? 0;
 const headingFrom = (a, b, g) => compassHeading(a, b, g, screenAngle());
-if (DEMO) { onPos(48.21105, 16.36805, 5); S.head = 90; }
+if (DEMO) { // ?demo = near Am Hof, Vienna; ?demo=varna = Nezavisimost Square, Varna
+  if (new URLSearchParams(location.search).get('demo') === 'varna') onPos(43.20330, 27.91310, 5); else onPos(48.21105, 16.36805, 5);
+  S.head = 90;
+}
 else {
   if ('geolocation' in navigator) navigator.geolocation.watchPosition(
     p => onPos(p.coords.latitude, p.coords.longitude, p.coords.accuracy),
@@ -103,7 +106,7 @@ function updateList(force) {
     if (S.me) svg.style.transform = `rotate(${turn(S.head ?? 0, bearing(S.me, p))}deg)`;
   }
 }
-$('#cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openGuide(+c.dataset.id); });
+$('#cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openGuide(c.dataset.id); });
 async function refreshCount() {
   try { const n = (await listPairs()).length; $('#nSaved').textContent = n ? `(${n})` : ''; } catch { /* storage blocked */ }
 }
@@ -111,7 +114,7 @@ async function refreshCount() {
 // ---------- 2. guide to the spot
 function openGuide(id) {
   const p = S.cur = byId(id);
-  S.curXY = S.streets.map(w => ({ h: w.h, p: w.p.map(([lon, lat]) => toXY(p, { lat, lon })) }));
+  S.curXY = (S.streets[p.city] || []).map(w =>({ h: w.h, p: w.p.map(([lon, lat]) => toXY(p, { lat, lon })) }));
   $('#gTitle').textContent = addr(p);
   $('#gImg').src = `photos/thumbs/${p.id}.jpg`;
   $('#gAddr').textContent = addr(p);
@@ -480,8 +483,8 @@ $('#savedList').addEventListener('click', async e => {
 
 // ---------- start
 try {
-  const [ph, st] = await Promise.all(['data/photos.json', 'data/streets.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); })));
-  S.photos = ph; S.streets = st;
+  const [ph, wien, varna] = await Promise.all(['data/photos.json', 'data/streets.json', 'data/streets-varna.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); })));
+  S.photos = ph; S.streets = { Wien: wien, Varna: varna };
 } catch { $('#status').textContent = 'Could not load the photo list.'; }
 updateList(true); refreshCount();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});

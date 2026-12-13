@@ -5,7 +5,12 @@ Updated 13 Dec 2026.
 - Working prototype of the whole v1 path: Find (list by distance + guide with street picture, cone and arrow),
   Line up (camera + ghost, strength slider, drag/pinch), Fine-tune (4 points), Compare (option E: Slider/Side by side/Above-below,
   Old/Blink/New, snap, Save image), Saved pairs (IndexedDB "then-now-db"), About/credits, offline (service worker).
-- Demo mode: add ?demo to the address (pretend you stand near Am Hof; tap the street picture to walk; "Use a test picture").
+- Demo mode: add ?demo (near Am Hof) or ?demo=varna (Nezavisimost Square) to the address; tap the street picture to walk; "Use a test picture".
+- Varna pack (13 Dec, user's request, to test next week): 7 photos (Fortepan 1935–1968 via Commons, CC BY-SA 3.0; one CC0 station photo).
+  Spots set by hand from OSM points, least sure: Sea Garden entrance (fp62057), cathedral close-up side (fp28657), station platform (fp23263).
+  Dropped: Pantheon (fp89278, not found in OSM; its cropped files photos/fp89278.jpg and photos/thumbs/fp89278.jpg are not in git, you may delete them),
+  two near-copies (fp69818, fp69819), harbour view from the water (rbcustoms).
+  Checked in Preview: Varna list, guide (green state), test picture → Align → Compare, credits; Vienna and old saved pairs still work.
 - Checked 13 Dec in the Preview at 375x812: the whole demo path; a fake camera stream (pinch ×1.2 + drag gives the right capture);
   Back from Compare goes to the camera; Saved list; one cache "then-now-<hash>" with 56 files; 11 node tests pass.
 - NOT tested: a real phone (camera, GPS, compass), GitHub Pages.
@@ -35,7 +40,9 @@ Updated 13 Dec 2026.
 2. Phone test (steps below) and feedback with screenshots.
 
 ## Next
-Phone test at a real spot (Am Hof is the densest), then fix what the walk shows (spot positions, compass, look).
+Phone test in Varna next week (start at Nezavisimost Square: Drama Theatre and Cathedral views are closest), then fix what the walk
+shows (spot positions, compass, look). Vienna test when back (Am Hof is the densest).
+For each Varna photo, note: was the spot right? which way was it really? (a screenshot of the guide screen at the real spot is enough).
 
 ## Checks for the user (phone)
 1. Open https://harisonbd.github.io/then-now/ → allow location → the list sorts by distance.

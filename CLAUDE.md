@@ -18,7 +18,8 @@ Done for v1 = on my phone I do the whole path (find, walk, line up, shoot, align
    Mockup: _mockups/compare-v1.html.
 
 Not in v1: a full map; AI align (v1.1: OpenCV.js feature matching, library files inside the project);
-share as GIF; other cities and sources (Smapshot, Wikimedia Commons); app icon (style B icon family); link from Sun Launcher.
+share as GIF; more cities and sources (Smapshot); app icon (style B icon family); link from Sun Launcher.
+Added 13 Dec on my request: a small Varna pack (7 photos), so I can test in Varna before I am back in Vienna.
 
 ## Photos
 - Wien Museum online collection (sammlung.wienmuseum.at), CC0 only. Their API is for their own site:
@@ -36,6 +37,10 @@ share as GIF; other cities and sources (Smapshot, Wikimedia Commons); app icon (
 - Geocoder: Stadt Wien address service (data.wien.gv.at/daten/OGDAddressService.svc/GetAddressInfo?Address=...&crs=EPSG:4326,
   GeoJSON [lon, lat]); credit "Datenquelle: Stadt Wien – data.wien.gv.at" (exact licence not yet confirmed).
 - Street lines: one small Overpass query (overpass-api.de), saved in the pack. Credit "© OpenStreetMap contributors" (ODbL) with a link.
+- Varna (13 Dec): photos from Wikimedia Commons: Fortepan (CC BY-SA 3.0, credit "Fortepan / donor") and Regional Library
+  Pencho Slaveykov via Europeana (CC0). List: pack/varna.json; spots by hand from OSM points: pack/places-varna.json.
+  Commons blocks fast script requests: browse it in the built-in browser; download with tools/get-commons.mjs (5 s apart).
+  The credit line always shows the licence; About links to CC BY-SA 3.0.
 
 ## Tech
 - Plain HTML/CSS/JS, no framework, no outside scripts. getUserMedia (back camera), Geolocation, deviceorientationabsolute.
@@ -43,7 +48,7 @@ share as GIF; other cities and sources (Smapshot, Wikimedia Commons); app icon (
   cache names start "then-now-", it deletes only its own caches; IndexedDB/localStorage names start "then-now";
   never "Clear site data". Camera and location permissions are shared by all apps on the address.
   Ask navigator.storage.persist(); "Save image" is the real backup.
-- Data leaving the phone: none. The PC pack build sends public addresses to a geocoder and one OSM street query.
+- Data leaving the phone: none. The PC pack build sends public addresses to a geocoder and OSM street queries.
 - Cost 0 EUR. Upkeep: the photo pack.
 - Git: commit identity harisonbd@users.noreply.github.com (set for this repo only). _mockups/ stays out of git and out of the service worker file list.
   GitHub CLI is not installed: I make new repos on github.com myself.

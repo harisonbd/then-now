@@ -1,0 +1,10 @@
+{
+"_help": "Varna: hand-placed from OpenStreetMap points (pack/varna-landmarks.json). spot = [lat, lon] where the photographer stood, or {at, dir, m} = m metres from point 'at' toward compass direction 'dir'. look = [lat, lon] the view points at, or heading = degrees. All are first guesses; the ghost fixes the last metres.",
+"fp62055": {"spot": [43.20281, 27.91391], "look": [43.205253, 27.909971], "_why": "north end of Preslav at Nezavisimost Sq., looking at the cathedral"},
+"fp69817": {"spot": [43.20250, 27.91443], "look": [43.203554, 27.912241], "_why": "on Preslav, looking at the Drama Theatre"},
+"fp62056": {"spot": {"at": [43.205713, 27.919506], "dir": 135, "m": 35}, "heading": 315, "_why": "on Slivnitsa (now pedestrian) south-east of the bust, looking back toward the city"},
+"fp62057": {"spot": [43.20415, 27.92170], "heading": 315, "_why": "Sea Garden entrance at the end of Slivnitsa, looking toward the city; least sure"},
+"fp28657": {"spot": {"at": [43.205253, 27.909971], "dir": 150, "m": 55}, "look": [43.205253, 27.909971], "_why": "south-east corner of the cathedral; side not sure"},
+"fp23263": {"spot": {"at": [43.198118, 27.912278], "dir": 225, "m": 70}, "look": [43.198118, 27.912278], "_why": "on the platforms south-west of the station building, tower on the left; not sure"},
+"rbstation": {"spot": {"at": [43.198118, 27.912278], "dir": 0, "m": 45}, "heading": 180, "_why": "in front of the main entrance, looking at the clock tower"}
+}
