@@ -26,7 +26,7 @@ Updated 13 Dec 2026.
 4. node tests, Preview check at phone size, push, Pages on, pre-publish-check, phone test by the user.
 
 ## Next
-Check the Wien Museum download terms and the geocoder rules, then write the photo pack script.
+Find 20–30 "Blick Richtung" CC0 photos in Innere Stadt with the built-in browser (list of object pages), then write the photo pack script.
 
 ## Checks for the user
 - Open the mockup link on the phone and try option E (switch, drag, Old/Blink/New).

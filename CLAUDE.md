@@ -28,8 +28,12 @@ share as GIF; other cities and sources (Smapshot, Wikimedia Commons); app icon (
 - Credit line on every photo: photographer, date, "Wien Museum, CC0".
 - Photographer spot: on the street near the geocoded address (the title address is often the building in the photo);
   view direction: bearing toward the named street, from the OSM street lines. The ghost fixes the last metres.
-- To check before the pack: Wien Museum download terms; geocoder (Stadt Wien address service or Nominatim:
-  1 request/s, generic User-Agent, no personal data). OSM data needs "© OpenStreetMap contributors" in the app.
+- Checked 13 Dec: robots.txt allows all; CC0 = any use; they ask for the "suggested citation" on the object page.
+  Search results load through their API, so find photos in a normal browser (the built-in browser or by hand), never by script.
+  Image file: /images/objects/{objectId}/{imageId}_full.jpg, one at a time, a few seconds apart.
+- Geocoder: Stadt Wien address service (data.wien.gv.at/daten/OGDAddressService.svc/GetAddressInfo?Address=...&crs=EPSG:4326,
+  GeoJSON [lon, lat]); credit "Datenquelle: Stadt Wien – data.wien.gv.at" (exact licence not yet confirmed).
+- Street lines: one small Overpass query (overpass-api.de), saved in the pack. Credit "© OpenStreetMap contributors" (ODbL) with a link.
 
 ## Tech
 - Plain HTML/CSS/JS, no framework, no outside scripts. getUserMedia (back camera), Geolocation, deviceorientationabsolute.
