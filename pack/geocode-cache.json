@@ -1,0 +1,140 @@
+{
+ "Heidenschuß 1": {
+  "lat": 48.2109704539563,
+  "lon": 16.36670179005287,
+  "street": "Heidenschuß",
+  "kind": "Adresse"
+ },
+ "Herrengasse 6": {
+  "lat": 48.20915341165211,
+  "lon": 16.366219838166582,
+  "street": "Herrengasse",
+  "kind": "Adresse"
+ },
+ "Herrengasse 19": {
+  "lat": 48.210991117931506,
+  "lon": 16.364682585556334,
+  "street": "Herrengasse",
+  "kind": "Adresse"
+ },
+ "Bognergasse 5": {
+  "lat": 48.210018910982896,
+  "lon": 16.368243963868018,
+  "street": "Bognergasse",
+  "kind": "Adresse"
+ },
+ "Am Hof 8": {
+  "lat": 48.21165397049117,
+  "lon": 16.36758271433292,
+  "street": "Am Hof",
+  "kind": "Adresse"
+ },
+ "Am Hof 10": {
+  "lat": 48.21175503784826,
+  "lon": 16.36796894523842,
+  "street": "Am Hof",
+  "kind": "Adresse"
+ },
+ "Am Hof 2": {
+  "lat": 48.210647244121574,
+  "lon": 16.36800310719647,
+  "street": "Am Hof",
+  "kind": "Adresse"
+ },
+ "Am Hof 1": {
+  "lat": 48.210879609164245,
+  "lon": 16.3687148935849,
+  "street": "Am Hof",
+  "kind": "Adresse"
+ },
+ "Seitzergasse 2": {
+  "lat": 48.210095806460686,
+  "lon": 16.368869397169576,
+  "street": "Seitzergasse",
+  "kind": "Adresse"
+ },
+ "Kurrentgasse 2": {
+  "lat": 48.21066779198208,
+  "lon": 16.36943662433565,
+  "street": "Kurrentgasse",
+  "kind": "Adresse"
+ },
+ "Tiefer Graben 4": {
+  "lat": 48.21164092635577,
+  "lon": 16.36726690959803,
+  "street": "Tiefer Graben",
+  "kind": "Adresse"
+ },
+ "Färbergasse 6": {
+  "lat": 48.21198981245989,
+  "lon": 16.368746949059965,
+  "street": "Färbergasse",
+  "kind": "Adresse"
+ },
+ "Wipplingerstraße 8": {
+  "lat": 48.211806131617884,
+  "lon": 16.371025366426966,
+  "street": "Wipplingerstraße",
+  "kind": "Adresse"
+ },
+ "Wipplingerstraße 24": {
+  "lat": 48.212937154867255,
+  "lon": 16.368437935573226,
+  "street": "Wipplingerstraße",
+  "kind": "Adresse"
+ },
+ "Hoher Markt": {
+  "lat": 48.21093892528354,
+  "lon": 16.372730621508346,
+  "street": "Hoher Markt",
+  "kind": "Strassenname"
+ },
+ "Steindlgasse 4": {
+  "lat": 48.21053069735341,
+  "lon": 16.369567587582832,
+  "street": "Steindlgasse",
+  "kind": "Adresse"
+ },
+ "Tuchlauben 5": {
+  "lat": 48.20992734138543,
+  "lon": 16.369260557924225,
+  "street": "Tuchlauben",
+  "kind": "Adresse"
+ },
+ "Wallnerstraße 9": {
+  "lat": 48.20992583637824,
+  "lon": 16.36623038181152,
+  "street": "Wallnerstraße",
+  "kind": "Adresse"
+ },
+ "Wildpretmarkt 1": {
+  "lat": 48.21015561099931,
+  "lon": 16.3713065299095,
+  "street": "Wildpretmarkt",
+  "kind": "Adresse"
+ },
+ "Wildpretmarkt 2": {
+  "lat": 48.209951404040424,
+  "lon": 16.371505118845466,
+  "street": "Wildpretmarkt",
+  "kind": "Adresse"
+ },
+ "Sterngasse 3": {
+  "lat": 48.21162364412067,
+  "lon": 16.37336727753236,
+  "street": "Sterngasse",
+  "kind": "Adresse"
+ },
+ "Metastasiogasse": {
+  "lat": 48.209067303629546,
+  "lon": 16.363132750016636,
+  "street": "Metastasiogasse",
+  "kind": "Strassenname"
+ },
+ "Minoritenplatz 2": {
+  "lat": 48.20912886438303,
+  "lon": 16.363692093357933,
+  "street": "Minoritenplatz",
+  "kind": "Adresse"
+ }
+}

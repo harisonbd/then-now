@@ -2,46 +2,49 @@
 Updated 13 Dec 2026.
 
 ## State
-- No app code yet. Agreed facts: CLAUDE.md.
-- KICKOFF.md (28 Nov rebuild) is now covered by CLAUDE.md; not in git. The user may remove it.
-- Compare mockup: _mockups/compare-v1.html (not in git), private link https://claude.ai/artifact/WG1xJPRf1M725qu4s8r8nM.
-- Git: local repo with the first commit. Not pushed: the GitHub repo harisonbd/then-now does not exist yet (checked 13 Dec).
+- Working prototype of the whole v1 path: Find (list by distance + guide with street picture, cone and arrow),
+  Line up (camera + ghost, strength slider, drag/pinch), Fine-tune (4 points), Compare (option E: Slider/Side by side/Above-below,
+  Old/Blink/New, snap, Save image), Saved pairs (IndexedDB "then-now-db"), About/credits, offline (service worker).
+- Demo mode: add ?demo to the address (pretend you stand near Am Hof; tap the street picture to walk; "Use a test picture").
+- Checked 13 Dec in the Preview at 375x812: the whole demo path; a fake camera stream (pinch ×1.2 + drag gives the right capture);
+  Back from Compare goes to the camera; Saved list; one cache "then-now-<hash>" with 56 files; 11 node tests pass.
+- NOT tested: a real phone (camera, GPS, compass), GitHub Pages.
+- KICKOFF.md (28 Nov) is covered by CLAUDE.md; not in git. The user may remove it.
+- Compare mockup: _mockups/compare-v1.html (not in git), https://claude.ai/artifact/WG1xJPRf1M725qu4s8r8nM.
 
 ## Decisions
-- 13 Dec, user: compare screen gets all three views (slider, side by side, above/below) behind one switch (option E).
-- 13 Dec, user: public repo + public Pages link: yes.
-- 13 Dec, Claude (decide-by-default rule): street picture = OSM street lines, not a plain diagram;
-  pack 1 only "Blick Richtung" titles; area Innere Stadt unless the user names another; ghost can be dragged and pinched;
-  "green" at about 15 m and 20°; snap to edges on, white line, year labels on.
+- 13 Dec, user: compare screen = option E. Public repo + public Pages link: yes.
+- 13 Dec, Claude (decide-by-default): OSM street lines; area Innere Stadt; titles "Blick Richtung/gegen/von"; ghost drag + pinch;
+  "green" at 15 m and 20°; snap at the edges; white line; year labels.
+- 13 Dec, Claude: no separate look mockups for Find and Line up: the prototype is the thing to try; change the look after the phone test.
+- 13 Dec, Claude: compass uses the W3C formula (direction of the back camera when the phone is held up; top edge when flat).
+- 13 Dec, Claude: Back from Compare goes to the camera (so Align cannot save the same pair twice).
+- 13 Dec, Claude: placeholder icon (two halves + white line); the real icon is not in v1.
+
+## How the pack is built (PC only, once)
+1. tools/get-photos.mjs → pack/originals/ (not in git).
+2. pack/crops-manual.json + tools/crop-photos.ps1 → photos/<id>.jpg (≤1600 px) + photos/thumbs/.
+3. tools/get-streets.mjs → data/streets.json (one Overpass query, OSM, ODbL).
+4. pack/places.json (hand table) + tools/place-photos.mjs → data/photos.json (Stadt Wien geocoder, cached in pack/geocode-cache.json).
+5. tools/make-sw-list.mjs → sw-files.js (offline list + version). Run after every change to the app files.
+- Local test server: tools/serve.mjs (http://localhost:8642/then-now/), in .claude/launch.json.
+- Tests: D:\dev\node-v24.21.0-win-x64\node.exe --test tests/math.test.mjs
 
 ## Waiting on the user
-1. Make an empty public repo "then-now" on github.com (no README, no licence), then say "done".
-   (Other way: OK to install GitHub CLI in D:\dev, after Claude lists version, source and data collection.)
-2. Optional: another area for pack 1; a screenshot of a look you like.
-
-## v1 plan (in order)
-1. Check the Wien Museum download terms and the geocoder rules.
-2. Photo pack script on the PC (tools/), pack 1 with 20–30 photos + OSM street lines + credit lines.
-3. Mockups for Find and Line up (look), then build the screens; Align; Compare (option E).
-4. node tests, Preview check at phone size, push, Pages on, pre-publish-check, phone test by the user.
-
-## Done 13 Dec
-- pack/photos.json: 22 photos, all CC0 (checked on each object page): object id, image id, title, photographer, date, inventory no.
-  Spiegelgasse 3-9 left out (no link found); "Am Hof allg." kept once (556542, Johann Stauda, um 1875).
-- tools/get-photos.mjs downloaded all 22 to pack/originals/ (about 74 MB, not in git).
-- Credit line is built from the page fields: photographer, title, date, "Wien Museum, Inv.-Nr. …, CC0"
-  (the site's "copy citation" button writes to the clipboard, which Claude cannot read).
+1. GitHub → repo then-now → Settings → Pages → Branch main, folder / (root) → Save (if not on yet).
+2. Phone test (steps below) and feedback with screenshots.
 
 ## Next
-Crop each original to the photo only: the "_full.jpg" files are scans of the whole mount board
-(grey card, colour chart on the left, handwriting, printed caption under the photo). Then resize to about 1600 px for the app.
-Note: a script that fetched the museum's search pages was blocked by the safety check (13 Dec); search only by hand in the browser.
+Phone test at a real spot (Am Hof is the densest), then fix what the walk shows (spot positions, compass, look).
 
-## Checks for the user
-- Open the mockup link on the phone and try option E (switch, drag, Old/Blink/New).
+## Checks for the user (phone)
+1. Open https://harisonbd.github.io/then-now/ → allow location → the list sorts by distance.
+2. Tap a photo → walk with the arrow until it turns green → Line up → allow camera → match the ghost → shoot → Fine-tune → Align.
+3. Compare: try the 3 views and Save image. Then airplane mode → reopen the app: it must still open.
 
 ## Dropped approaches
-- (none yet)
+- Auto-crop of the scans (warm-pixel detection): it kept the mount card on most scans → hand-set crops in pack/crops-manual.json.
+- Script search of the museum site: blocked by the safety check (their API is for their own site) → search by hand in the browser.
 
 ## Parked
 - (none yet)

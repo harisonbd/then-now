@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111111">
+<title>Then & now</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<section id="list">
+ <header class="bar"><h1>Then & now</h1><button class="link" data-go="saved">Saved <span id="nSaved"></span></button></header>
+ <p class="status" id="status">Waiting for GPS…</p>
+ <div id="cards"></div>
+ <p class="foot"><button class="link" data-go="about">About and credits</button></p>
+</section>
+
+<section id="guide" hidden>
+ <header class="bar"><button class="back" aria-label="Back">‹</button><h2 id="gTitle"></h2></header>
+ <div class="guide">
+  <div class="arrowbox" id="arrowbox"><svg viewBox="0 0 100 100" id="bigArrow" aria-hidden="true"><path d="M50 8 L80 70 L50 56 L20 70 Z"/></svg></div>
+  <p class="say" id="say">Waiting for GPS…</p>
+  <p class="sub" id="saySub"></p>
+  <canvas id="map" aria-label="Street picture: you, the photographer's spot and view"></canvas>
+  <div class="info">
+   <img id="gImg" alt="">
+   <div><b id="gAddr"></b><span id="gView"></span><span id="gDir"></span><small id="gCredit"></small></div>
+  </div>
+  <button class="main" id="toCam">Line up</button>
+ </div>
+</section>
+
+<section id="cam" hidden>
+ <div class="stage" id="stage">
+  <video id="video" playsinline muted></video>
+  <img id="ghost" alt="" draggable="false">
+  <div class="camerr" id="camErr" hidden>
+   <p>No camera here. Take the photo with the phone camera and pick it, or allow the camera for this page.</p>
+   <label class="main filebtn">Pick a photo<input type="file" accept="image/*" id="file"></label>
+   <button class="main" id="sample" hidden>Use a test picture</button>
+  </div>
+ </div>
+ <div class="camui">
+  <button class="back round" aria-label="Back">‹</button>
+  <label class="op">Ghost <input type="range" id="opacity" min="0" max="100" value="50"></label>
+  <button class="round" id="fit" aria-label="Reset ghost">Reset</button>
+  <button class="shutter" id="shutter" aria-label="Take photo"></button>
+ </div>
+ <p class="camhint">Move until the old edges sit on the new ones. Drag and pinch the ghost to match the size.</p>
+</section>
+
+<section id="align" hidden>
+ <header class="bar"><button class="back" aria-label="Back">‹</button><h2>Fine-tune</h2></header>
+ <p class="sub pad">Put the 4 numbered points on the same corners in both photos (building corners, window corners).</p>
+ <div class="pair"><canvas id="cOld"></canvas><canvas id="cNew"></canvas></div>
+ <div class="row pad"><button id="skipAlign">Skip</button><button class="main" id="doAlign">Align</button></div>
+</section>
+
+<section id="compare" hidden>
+ <header class="bar"><button class="back" aria-label="Back">‹</button><h2 id="cTitle"></h2></header>
+ <div class="vw" id="vw"><button data-v="slide">Slider</button><button data-v="row">Side by side</button><button data-v="col">Above/below</button></div>
+ <div class="area" id="area"></div>
+ <div class="row pad" id="cBtns"></div>
+ <p class="credit pad" id="cCredit"></p>
+</section>
+
+<section id="saved" hidden>
+ <header class="bar"><button class="back" aria-label="Back">‹</button><h2>Saved pairs</h2></header>
+ <div id="savedList"></div>
+ <p class="sub pad">Saved pairs stay only on this phone. Use "Save image" to keep a copy in your photos.</p>
+</section>
+
+<section id="about" hidden>
+ <header class="bar"><button class="back" aria-label="Back">‹</button><h2>About and credits</h2></header>
+ <div class="pad text">
+  <p>Old photos: Wien Museum Online Sammlung, CC0. Each photo shows its photographer, date and inventory number.</p>
+  <p>Street lines: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</p>
+  <p>Addresses to positions: Datenquelle: Stadt Wien – data.wien.gv.at.</p>
+  <p>The photographer's spot and view direction are estimates from the photo titles. The ghost fixes the last metres.</p>
+  <p>Privacy: your position, compass, camera and photos stay on this phone. There is no server and no tracking.</p>
+  <p><a href="?demo">Demo mode</a> (pretend you stand near Am Hof; tap the street picture to walk; a test picture instead of the camera) · <a href="./">Normal mode</a></p>
+ </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
